@@ -1,6 +1,7 @@
 """
 Django settings for portfolio_api project.
 """
+import os
 from pathlib import Path
 from decouple import config, Csv
 import dj_database_url
@@ -11,6 +12,12 @@ SECRET_KEY = config('SECRET_KEY', default='dev-insecure-secret-key-change-me')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
+
+# Vercel assigns a new unique hostname per deployment via VERCEL_URL —
+# trust it automatically so ALLOWED_HOSTS doesn't need manual updates each deploy.
+VERCEL_URL = os.environ.get('VERCEL_URL')
+if VERCEL_URL:
+    ALLOWED_HOSTS.append(VERCEL_URL)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
